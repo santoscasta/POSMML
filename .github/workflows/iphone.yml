@@ -9,6 +9,8 @@ permissions:
 jobs:
   ios:
     runs-on: macos-15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -20,21 +22,42 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: node --test server/tests/iphone.test.js
       - run: npm run build:ios
-      - name: Compilar para iPhone sin firma
+      - name: Seleccionar un iPhone compatible con el SDK de Xcode
         run: |
           xcodebuild -version
-          xcodebuild -project apps/ios/POSMML.xcodeproj -scheme POSMML \
-            -configuration Release -destination 'generic/platform=iOS' \
-            -derivedDataPath "$RUNNER_TEMP/Build" CODE_SIGNING_ALLOWED=NO build
-      - name: Probar el TPV en el simulador
+          sdk=$(xcrun --sdk iphonesimulator --show-sdk-version)
+          device=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          sdk = tuple(map(int, sys.argv[1].split(".")))
+          devices = json.load(sys.stdin)["devices"]
+          options = [(tuple(map(int, runtime.split("iOS-")[1].split("-"))), device)
+                     for runtime, entries in devices.items() if "iOS-" in runtime
+                     for device in entries if device["name"].startswith("iPhone")]
+          print(max((pair for pair in options if pair[0] <= sdk), key=lambda pair: pair[0])[1]["udid"])
+          ' "$sdk")
+          echo "DEVICE=$device" >> "$GITHUB_ENV"
+          xcrun simctl boot "$device"
+      - name: Compilar para el simulador
         run: |
-          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for r,ds in sorted(json.load(sys.stdin)["devices"].items(),reverse=True) if "iOS-" in r for d in ds if d["name"].startswith("iPhone")))')
           xcodebuild -project apps/ios/POSMML.xcodeproj -scheme POSMML \
-            -configuration Debug -destination "platform=iOS Simulator,id=$device" \
-            -parallel-testing-enabled NO -derivedDataPath "$RUNNER_TEMP/Build" test
+            -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE,arch=arm64" \
+            -derivedDataPath "$RUNNER_TEMP/Build" build-for-testing
           ditto -c -k --keepParent "$RUNNER_TEMP/Build/Build/Products/Debug-iphonesimulator/POSMML.app" POSMML-simulador.zip
       - uses: actions/upload-artifact@v4
         with:
           name: POSMML-simulador
           path: POSMML-simulador.zip
           retention-days: 7
+      - name: Probar el TPV en el simulador
+        timeout-minutes: 6
+        run: |
+          xcrun simctl bootstatus "$DEVICE"
+          xcodebuild -project apps/ios/POSMML.xcodeproj -scheme POSMML \
+            -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE,arch=arm64" \
+            -parallel-testing-enabled NO -derivedDataPath "$RUNNER_TEMP/Build" test-without-building
+      - name: Compilar para iPhone sin firma
+        if: success() || failure()
+        run: |
+          xcodebuild -project apps/ios/POSMML.xcodeproj -scheme POSMML \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/Build" CODE_SIGNING_ALLOWED=NO build

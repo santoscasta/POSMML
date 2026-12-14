@@ -43,7 +43,7 @@ final class POSMMLTests: XCTestCase {
         let rejected = try await web.callAsyncJavaScript("""
             try { await webkit.messageHandlers.posAPI.postMessage({path:'/auth',method:'GET',headers:{}}); return false; }
             catch { return true; }
-            """, arguments: [:], in: nil, in: .page)
+            """, contentWorld: .page)
         XCTAssertEqual(rejected as? Bool, true)
 
         // Replace only the test process's handlers. No account, store or camera is used.
@@ -74,7 +74,7 @@ final class POSMMLTests: XCTestCase {
             button('Mi cuenta').click();
             if (!await waitFor(() => location.pathname === '/mi-cuenta')) return 'navigation';
             return sessionStorage.getItem('pos.access-session.v1') ? 'session' : 'ok';
-            """, arguments: [:], in: nil, in: .page)
+            """, contentWorld: .page)
         XCTAssertEqual(result as? String, "ok")
     }
 }
