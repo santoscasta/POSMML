@@ -8,20 +8,27 @@ final class LocalWeb: NSObject, WKURLSchemeHandler {
             && url.user == nil && url.password == nil
     }
 
-    // Serve only the packaged entry point, logo and Vite assets.
-    func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
-        guard let url = task.request.url, Self.trusted(url),
-              let root = Bundle.main.url(forResource: "Web", withExtension: nil) else {
-            task.didFailWithError(URLError(.unsupportedURL))
-            return
+    // Resolve named bundle resources directly. The simulator may canonicalize
+    // the containing app directory differently from the URL returned by Bundle.
+    static func resource(for url: URL) -> URL? {
+        guard trusted(url) else { return nil }
+        switch url.path {
+        case "", "/", "/index.html":
+            return Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Web")
+        case "/logo-myminileo.jpg":
+            return Bundle.main.url(forResource: "logo-myminileo", withExtension: "jpg", subdirectory: "Web")
+        default:
+            guard url.path.range(of: #"^/assets/[a-zA-Z0-9_-]+\.(css|js|woff2)$"#,
+                                 options: .regularExpression) != nil else { return nil }
+            return Bundle.main.url(forResource: url.lastPathComponent, withExtension: nil, subdirectory: "Web/assets")
         }
-        let path = url.path == "/" ? "/index.html" : url.path
-        let file = root.appendingPathComponent(String(path.dropFirst())).standardizedFileURL
+    }
+
+    func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
         let types = ["html": "text/html", "css": "text/css", "js": "text/javascript",
                      "woff2": "font/woff2", "jpg": "image/jpeg"]
-        guard path == "/index.html" || path == "/logo-myminileo.jpg" || path.hasPrefix("/assets/"),
-              file.path.hasPrefix(root.path + "/"), let mime = types[file.pathExtension],
-              let data = try? Data(contentsOf: file) else {
+        guard let url = task.request.url, let file = Self.resource(for: url),
+              let mime = types[file.pathExtension], let data = try? Data(contentsOf: file) else {
             task.didFailWithError(URLError(.fileDoesNotExist))
             return
         }

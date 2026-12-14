@@ -15,17 +15,6 @@ final class POSViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         for name in ["posAPI", "posPrint", "posScan", "posCSV"] {
             controller.addScriptMessageHandler(bridge, contentWorld: .page, name: name)
         }
-        // Some WebKit releases only expose randomUUID on HTTPS origins.
-        controller.addUserScript(WKUserScript(source: """
-            if (!crypto.randomUUID) {
-              crypto.randomUUID = () => {
-                const b = crypto.getRandomValues(new Uint8Array(16));
-                b[6] = (b[6] & 15) | 64;
-                b[8] = (b[8] & 63) | 128;
-                return Array.from(b, (x, i) => ([4,6,8,10].includes(i) ? '-' : '') + x.toString(16).padStart(2, '0')).join('');
-              };
-            }
-            """, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         let web = WKWebView(frame: .zero, configuration: config)
         webView = web
         web.navigationDelegate = self
@@ -55,6 +44,17 @@ final class POSViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         if let url, url.scheme == "https", action.navigationType == .linkActivated {
             UIApplication.shared.open(url)
         }
+    }
+
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        guard (error as NSError).code != NSURLErrorCancelled, presentedViewController == nil else { return }
+        let alert = UIAlertController(title: "No se pudo abrir POS MML",
+                                      message: "Vuelve a cargar la aplicación. Si el problema continúa, revisa la instalación.",
+                                      preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Reintentar", style: .default) { [weak webView] _ in
+            webView?.load(URLRequest(url: LocalWeb.home))
+        })
+        present(alert, animated: true)
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {

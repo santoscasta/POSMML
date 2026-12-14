@@ -1,5 +1,5 @@
 import { build } from 'vite';
-import { readFile, writeFile, rm } from 'node:fs/promises';
+import { readFile, writeFile, rm, copyFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -24,6 +24,7 @@ await build({
   }],
 });
 await rm(outDir + 'manual.html', { force: true });
+await copyFile(new URL('./startup.js', import.meta.url), outDir + 'assets/startup.js');
 const html = await readFile(outDir + 'index.html', 'utf8');
 const policy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; base-uri 'none'; form-action 'none'";
-await writeFile(outDir + 'index.html', html.replace('<head>', `<head>\n    <meta http-equiv="Content-Security-Policy" content="${policy}">`));
+await writeFile(outDir + 'index.html', html.replace('<head>', `<head>\n    <meta http-equiv="Content-Security-Policy" content="${policy}">\n    <script src="/assets/startup.js"></script>`));

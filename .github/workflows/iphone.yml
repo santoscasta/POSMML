@@ -36,7 +36,6 @@ jobs:
           print(max((pair for pair in options if pair[0] <= sdk), key=lambda pair: pair[0])[1]["udid"])
           ' "$sdk")
           echo "DEVICE=$device" >> "$GITHUB_ENV"
-          xcrun simctl boot "$device"
       - name: Compilar para el simulador
         run: |
           xcodebuild -project apps/ios/POSMML.xcodeproj -scheme POSMML \
@@ -51,7 +50,7 @@ jobs:
       - name: Probar el TPV en el simulador
         timeout-minutes: 6
         run: |
-          xcrun simctl bootstatus "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b
           xcodebuild -project apps/ios/POSMML.xcodeproj -scheme POSMML \
             -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE,arch=arm64" \
             -parallel-testing-enabled NO -derivedDataPath "$RUNNER_TEMP/Build" test-without-building

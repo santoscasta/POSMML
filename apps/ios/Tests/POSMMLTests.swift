@@ -25,11 +25,20 @@ final class POSMMLTests: XCTestCase {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
         let host = try XCTUnwrap(scene.windows.compactMap { $0.rootViewController as? POSViewController }.first)
         let web = try XCTUnwrap(host.webView)
-        for _ in 0..<150 {
+        XCTAssertNotNil(LocalWeb.resource(for: LocalWeb.home))
+        XCTAssertNil(LocalWeb.resource(for: URL(string: "posmml://app/assets/../Info.plist")!))
+        var loaded = false
+        for _ in 0..<450 {
             if let ready = try? await web.evaluateJavaScript("document.querySelector('input[type=password]') !== null") as? Bool, ready {
+                loaded = true
                 break
             }
             try await Task.sleep(nanoseconds: 100_000_000)
+        }
+        guard loaded else {
+            let state = try await web.evaluateJavaScript("[location.href,document.readyState,document.title,document.scripts.length,typeof crypto.randomUUID]")
+            XCTFail("Packaged login unavailable: \(state)")
+            return
         }
         let status = try await web.evaluateJavaScript("""
             [document.body.innerText.includes('Acceso a POS MML'),
