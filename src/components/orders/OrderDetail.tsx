@@ -1,5 +1,5 @@
 import { saleReceipt } from '../../utils/saleReceipt';
-import { printDocument } from '../../utils/print';
+import { printDocument, printFailure } from '../../utils/print';
 import { exchangeReceipt, exchangeVoucherReceipt } from '../../utils/exchangeReceipt';
 import { useState, useEffect, useCallback } from 'react';
 import { shopifyGraphQL } from '../../utils/graphqlClient';
@@ -410,12 +410,12 @@ export function OrderDetailModal({ orderId, open, onClose, onUpdate }: OrderDeta
                         return <div className="space-y-2" key={p.exchangeId}>
                           <p>Pedido original {p.originalOrderName} → Nuevo pedido {p.replacementOrderName}</p>
                           <div className="flex flex-wrap gap-2">
-                            <Button variant="outline" onClick={async () => { const receipt = await loadReceipt(); if (receipt && !await printDocument(exchangeReceipt(receipt))) setError('Permite las ventanas emergentes para imprimir el ticket del cambio'); }}>Imprimir ticket del cambio</Button>
+                            <Button variant="outline" onClick={async () => { const receipt = await loadReceipt(); if (receipt && !await printDocument(exchangeReceipt(receipt))) setError(printFailure()); }}>Imprimir ticket del cambio</Button>
                             <Button variant="outline" onClick={async () => {
                               const receipt = await loadReceipt();
                               if (!receipt) return;
                               if (!receipt.voucher) { setError('Este cambio no generó ningún vale'); return; }
-                              if (!await printDocument(exchangeVoucherReceipt(receipt))) setError('Permite las ventanas emergentes para imprimir el vale');
+                              if (!await printDocument(exchangeVoucherReceipt(receipt))) setError(printFailure());
                             }}>Imprimir vale del cambio</Button>
                           </div>
                         </div>;
@@ -559,7 +559,7 @@ export function OrderDetailModal({ orderId, open, onClose, onUpdate }: OrderDeta
                       cashReceived: salePayment.method === 'CASH' ? salePayment.cashReceived : undefined,
                       payments: saleSplits,
                     }));
-                    if (!printed) setError('Permite las ventanas emergentes para reimprimir el ticket.');
+                    if (!printed) setError(printFailure());
                   }}><Printer className="size-4" />Reimprimir ticket</Button>}
                   <Button variant="outline" onClick={async () => {
                     const methods: Record<string, string> = { CASH: 'Efectivo', CARD: 'Tarjeta', BIZUM: 'Bizum', VOUCHER: 'Vale', MIXED: 'Mixto', EXCHANGE: 'Cambio de artículos' };
@@ -571,7 +571,7 @@ export function OrderDetailModal({ orderId, open, onClose, onUpdate }: OrderDeta
                       items: order.lineItems.edges.map(({ node }) => ({ title: node.title, variantTitle: node.variant?.title || '', quantity: node.quantity, price: 0 })),
                       subtotal: 0, discountAmount: 0, taxAmount: 0, total: 0,
                     }, true));
-                    if (!printed) setError('Permite las ventanas emergentes para imprimir el ticket regalo.');
+                    if (!printed) setError(printFailure());
                   }}>
                     <Ticket className="size-4" />Imprimir ticket regalo
                   </Button>

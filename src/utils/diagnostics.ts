@@ -58,7 +58,7 @@ export async function flushDiagnostics(keepalive = false) {
   sending = true;
   const batch = queue.splice(0,20);
   try {
-    // Use native fetch, never tracedFetch: logging failures cannot recurse.
+    // Bypass tracedFetch so logging failures cannot recurse.
     const response = await posFetch(`${import.meta.env?.VITE_API_URL || '/api'}/diagnostics/events`, {
       method: 'POST', headers: { ...headers, 'Content-Type': 'application/json', 'X-POS-Client-ID': diagnosticClientId() },
       body: JSON.stringify({ events: batch }), keepalive,

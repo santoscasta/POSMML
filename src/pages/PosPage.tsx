@@ -173,13 +173,13 @@ export function PosPage() {
         <img
           src="/logo-myminileo.jpg"
           alt="My Mini Leo"
-          className={cn('w-auto', nativeScanner ? 'h-5 sm:h-8' : 'h-8')}
+          className={cn('w-auto', nativeScanner ? 'hidden h-8 sm:block' : 'h-8')}
         />
         <h1 className="flex-1 text-lg font-semibold leading-tight text-foreground">{es.pos.title}</h1>
         {nativeScanner && (
           <Button type="button" variant="outline" className="min-h-11 min-w-11" aria-label="Escanear código" disabled={cameraPending} onClick={handleCameraScan}>
             <Camera aria-hidden="true" />
-            <span className="hidden min-[375px]:inline">{cameraPending ? 'Escaneando…' : 'Escanear código'}</span>
+            <span className="hidden min-[360px]:inline">{cameraPending ? 'Escaneando…' : 'Escanear código'}</span>
           </Button>
         )}
       </div>

@@ -1,5 +1,7 @@
 # POS MML
 
+[Aplicación para iPhone y pruebas en Xcode](apps/ios/README.md)
+
 Prueba local del control horario: ejecuta `npm run dev:horario` y abre
 <http://127.0.0.1:5180/horario> (administrador `admin` / `admin-local-pass-2026`,
 colaborador `ana` / `ana-local-pass-2026`). Consulta

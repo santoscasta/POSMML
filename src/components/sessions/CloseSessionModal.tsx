@@ -16,7 +16,7 @@ import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { Printer, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { printDocument } from '../../utils/print';
+import { printDocument, printFailure } from '../../utils/print';
 
 interface CloseSessionModalProps {
   open: boolean;
@@ -147,7 +147,7 @@ export function CloseSessionModal({ open, onClose }: CloseSessionModalProps) {
 
       <div class="footer">Informe generado: ${dateStr}<br/>myminileo.com</div>
     </body></html>`);
-    if (!printed) window.alert('Permite las ventanas emergentes para imprimir el informe.');
+    if (!printed) window.alert(printFailure());
   };
 
   return (

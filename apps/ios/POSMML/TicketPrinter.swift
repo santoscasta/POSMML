@@ -90,6 +90,8 @@ final class TicketPrinter: NSObject, WKNavigationDelegate, UIPrintInteractionCon
             with: head,
             options: [.regularExpression, .caseInsensitive]
         )
+        // Receipts use inline styles. Disable link hints before WebKit can preconnect or prefetch DNS.
+        document = document.replacingOccurrences(of: "<link", with: "&lt;link", options: .caseInsensitive)
         if let logoSource {
             document = document.replacingOccurrences(of: #"src="/logo-myminileo.jpg""#, with: "src=\"\(logoSource)\"")
         }
@@ -99,12 +101,11 @@ final class TicketPrinter: NSObject, WKNavigationDelegate, UIPrintInteractionCon
 
     func webView(
         _ webView: WKWebView,
-        decidePolicyFor navigationAction: WKNavigationAction,
-        decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
-    ) {
+        decidePolicyFor navigationAction: WKNavigationAction
+    ) async -> WKNavigationActionPolicy {
         let localDocument = navigationAction.targetFrame?.isMainFrame == true
             && navigationAction.request.url?.absoluteString == "about:blank"
-        decisionHandler(localDocument ? .allow : .cancel)
+        return localDocument ? .allow : .cancel
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
@@ -132,7 +133,7 @@ final class TicketPrinter: NSObject, WKNavigationDelegate, UIPrintInteractionCon
         timeout?.cancel()
         timeout = nil
         let presented = controller.present(animated: true) { [weak self] _, _, _ in
-            self?.finish(id)
+            Task { @MainActor in self?.finish(id) }
         }
         if !presented { finish(id) }
         completion(presented)

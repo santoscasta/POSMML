@@ -3,7 +3,7 @@ import { Printer, Ticket } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { apiGet, apiPost } from '../../utils/apiClient';
 import { formatCurrency } from '../../utils/currency';
-import { printDocument } from '../../utils/print';
+import { printDocument, printFailure } from '../../utils/print';
 import { voucherReceipt } from '../../utils/voucherReceipt';
 import type { OrderDetail } from '../../types/order';
 import type { Voucher } from '../../types/voucher';
@@ -45,7 +45,7 @@ export function OrderGiftVouchers({ order }: { order: OrderDetail }) {
       date: new Date(voucher.issuedAt).toLocaleDateString('es-ES'),
       customerName: voucher.customerName, orderName: order.name, title: 'TARJETA REGALO',
     }));
-    if (!printed) throw new Error('El vale está generado. Permite las ventanas emergentes y pulsa Imprimir vale para imprimirlo.');
+    if (!printed) throw new Error('El vale está generado. ' + printFailure());
   }
 
   async function handleVoucher(lineItemId: string, unit: number, existing?: Voucher) {

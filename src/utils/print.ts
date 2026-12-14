@@ -75,10 +75,20 @@ async function initializePrintWindow(channelName: string) {
   print();
 }
 
-export function printDocument(html: string): Promise<boolean> {
-  const nativePrinter = (window as Window & {
+function airPrint() {
+  return (window as Window & {
     webkit?: { messageHandlers?: { posPrint?: { postMessage(html: string): Promise<boolean> } } };
   }).webkit?.messageHandlers?.posPrint;
+}
+
+export function printFailure() {
+  return airPrint()
+    ? 'No se pudo abrir AirPrint. Comprueba la impresora y vuelve a pulsar Imprimir.'
+    : 'No se pudo abrir la impresión. Permite las ventanas emergentes y vuelve a pulsar Imprimir.';
+}
+
+export function printDocument(html: string): Promise<boolean> {
+  const nativePrinter = airPrint();
   if (nativePrinter) {
     return (async () => {
       try { return await nativePrinter.postMessage(html) === true; }

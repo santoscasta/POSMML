@@ -1,4 +1,4 @@
-import { printDocument } from '../../utils/print';
+import { printDocument, printFailure } from '../../utils/print';
 import { voucherReceipt } from '../../utils/voucherReceipt';
 import { VoucherDelivery } from './VoucherDelivery';
 import { useState } from 'react';
@@ -109,7 +109,7 @@ export function VoucherDetail({ voucher: originalVoucher, open, onClose, onUpdat
       date: new Date(voucher.issuedAt).toLocaleDateString('es-ES'),
       customerName: voucher.customerName,
     }));
-    if (!printed) setError('Permite las ventanas emergentes para imprimir.');
+    if (!printed) setError(printFailure());
   };
 
   return (

@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { apiGet, apiPost, ApiError } from '../../utils/apiClient';
 import { formatCurrency } from '../../utils/currency';
-import { printDocument } from '../../utils/print';
+import { printDocument, printFailure } from '../../utils/print';
 import { voucherReceipt } from '../../utils/voucherReceipt';
 import {
   Dialog,
@@ -282,7 +282,7 @@ export function RefundModal({ order, open, onClose, onRefunded }: RefundModalPro
                   customerName: customer ? `${customer.firstName || ''} ${customer.lastName || ''}`.trim() : undefined,
                   date: new Date().toLocaleDateString('es-ES'),
                 }));
-                if (!printed) setError('Permite las ventanas emergentes para imprimir el vale.');
+                if (!printed) setError(printFailure());
               }}
             >
               <Printer className="size-4" />

@@ -3,7 +3,8 @@ import WebKit
 @testable import POSMML
 
 final class POSMMLTests: XCTestCase {
-    func testNativeRequest() throws {
+    @MainActor
+    func testNativeRequest() async throws {
         let request = try POSAPI.request(["path": "/api/checkout", "method": "POST",
             "headers": ["authorization": "Bearer test", "cookie": "private", "x-request-id": "123"],
             "text": "{\"operationId\":123}"])
@@ -44,5 +45,67 @@ final class POSMMLTests: XCTestCase {
             catch { return true; }
             """, arguments: [:], in: nil, in: .page)
         XCTAssertEqual(rejected as? Bool, true)
+
+        // Replace only the test process's handlers. No account, store or camera is used.
+        let fixtures = StoreFixtures()
+        let controller = web.configuration.userContentController
+        for name in ["posAPI", "posScan"] {
+            controller.removeScriptMessageHandler(forName: name, contentWorld: .page)
+            controller.addScriptMessageHandler(fixtures, contentWorld: .page, name: name)
+        }
+        let result = try await web.callAsyncJavaScript("""
+            const waitFor = async (check) => {
+              for (let i = 0; i < 100; i++) {
+                if (check()) return true;
+                await new Promise(resolve => setTimeout(resolve, 50));
+              }
+              return false;
+            };
+            const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+            for (const field of document.querySelectorAll('input')) {
+              setter.call(field, 'fixture');
+              field.dispatchEvent(new Event('input', {bubbles:true}));
+            }
+            document.querySelector('button[type=submit]').click();
+            if (!await waitFor(() => document.body.innerText.includes('Chaqueta de prueba'))) return 'login';
+            document.querySelector('button[aria-label="Escanear código"]').click();
+            if (!await waitFor(() => document.body.innerText.includes('6 meses añadido al carrito'))) return 'scan';
+            const button = label => Array.from(document.querySelectorAll('button')).find(b => b.innerText === label);
+            button('Mi cuenta').click();
+            if (!await waitFor(() => location.pathname === '/mi-cuenta')) return 'navigation';
+            return sessionStorage.getItem('pos.access-session.v1') ? 'session' : 'ok';
+            """, arguments: [:], in: nil, in: .page)
+        XCTAssertEqual(result as? String, "ok")
+    }
+}
+
+@MainActor
+private final class StoreFixtures: NSObject, WKScriptMessageHandlerWithReply {
+    func userContentController(_ userContentController: WKUserContentController,
+                               didReceive message: WKScriptMessage,
+                               replyHandler: @escaping (Any?, String?) -> Void) {
+        if message.name == "posScan" { replyHandler("0123456789012", nil); return }
+        guard let request = try? POSAPI.request(message.body) else {
+            replyHandler(nil, "Invalid request")
+            return
+        }
+        let body: String
+        switch request.url?.path {
+        case "/api/auth/login", "/api/auth/me":
+            body = #"{"user":{"name":"Ana","role":"collaborator"},"session":{"id":"a"},"token":"fixture"}"#
+        case "/api/graphql":
+            XCTAssertEqual(request.value(forHTTPHeaderField: "authorization"), "Bearer fixture")
+            body = """
+            {"data":{"metaobjects":{"nodes":[],"pageInfo":{"hasNextPage":false}},
+            "products":{"edges":[{"node":{"id":"p","title":"Chaqueta de prueba","status":"ACTIVE",
+            "totalInventory":2,"variants":{"edges":[{"node":{"id":"v","title":"6 meses","price":"23.90",
+            "barcode":"0123456789012","inventoryQuantity":2,"selectedOptions":[]}}],"pageInfo":{"hasNextPage":false}}}}],
+            "pageInfo":{"hasNextPage":false}}}}
+            """
+        case "/api/attendance/overview": body = #"{"employee":{"id":"e"},"employees":[]}"#
+        case "/api/sessions/current": body = "null"
+        default: body = "[]"
+        }
+        replyHandler(["body": body, "headers": [String: String](), "status": 200], nil)
     }
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { apiPost } from '../../utils/apiClient';
-import { printDocument } from '../../utils/print';
+import { printDocument, printFailure } from '../../utils/print';
 import { voucherReceipt } from '../../utils/voucherReceipt';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -37,7 +37,7 @@ export function VoucherDelivery({ voucher, autoSend = false }: { voucher: Vouche
         date: new Date(voucher.issuedAt).toLocaleDateString('es-ES'),
         customerName: voucher.customerName,
       }));
-      if (!ok) setError('El navegador ha bloqueado la impresión. Permite las ventanas emergentes y pulsa Imprimir vale.');
+      if (!ok) setError(printFailure());
     }}>Imprimir vale</Button>}
     <form className="space-y-2" onSubmit={e => { e.preventDefault(); void send(email); }}>
       <Input aria-label="Correo del vale" type="email" required value={email} disabled={sending} onChange={e => setEmail(e.target.value)} placeholder="Email del cliente" />

@@ -1,4 +1,4 @@
-import { printDocument } from '../../utils/print';
+import { printDocument, printFailure } from '../../utils/print';
 import { saleReceipt } from '../../utils/saleReceipt';
 import { useState } from 'react';
 import { formatCurrency } from '../../utils/currency';
@@ -314,7 +314,7 @@ export function CheckoutModal({
                   method: confirmedMethodLabel, note: orderNote, items, subtotal, discountAmount, taxAmount, total,
                   cashReceived: method === 'CASH' ? cashReceivedNum : undefined,
                   payments: receiptPayments || undefined }));
-                if (!printed) window.alert('Permite las ventanas emergentes para imprimir el ticket.');
+                if (!printed) window.alert(printFailure());
               }}
             >
               <Printer className="size-4" />
@@ -331,7 +331,7 @@ export function CheckoutModal({
                 const printed = await printDocument(saleReceipt({ order: successOrder, date: dateStr,
                   method: confirmedMethodLabel, note: orderNote,
                   items, subtotal, discountAmount, taxAmount, total }, true));
-                if (!printed) window.alert('Permite las ventanas emergentes para imprimir el ticket.');
+                if (!printed) window.alert(printFailure());
               }}
             >
               <Gift className="size-4" />
@@ -411,7 +411,7 @@ export function CheckoutModal({
               <div className="space-y-1.5">
                 <div className="flex justify-between text-sm text-muted-foreground">
                   <span>Cantidad</span>
-                  <span>{itemCount} artículos</span>
+                  <span>{itemCount} {itemCount === 1 ? 'artículo' : 'artículos'}</span>
                 </div>
                 <div className="flex justify-between text-sm text-muted-foreground">
                   <span>Impuestos (IVA)</span>
@@ -434,7 +434,7 @@ export function CheckoutModal({
                       <Button
                         key={btn.key}
                         variant={method === btn.key ? 'default' : 'outline'}
-                        className="flex-col gap-1 py-3"
+                        className="h-auto min-h-14 flex-col gap-1 py-2"
                         onClick={() => {
                           setMethod(btn.key);
                           setVoucherInfo(null);
@@ -611,7 +611,7 @@ export function CheckoutModal({
               )}
             </fieldset>
 
-            <DialogFooter>
+            <DialogFooter className="[&>button]:min-h-11">
               <Button variant="outline" onClick={handleClose} disabled={loading}>
                 Cancelar
               </Button>
