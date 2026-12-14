@@ -1172,3 +1172,50 @@ a { color: var(--mml-primary); }
     @apply font-sans;
   }
 }
+
+/* The iPhone host already lays out its web view inside the native safe area. */
+.mml-bottom-nav {
+  touch-action: manipulation;
+}
+
+.mml-auth-screen {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  /* Keep Safari/WKWebView from zooming when a form field receives focus. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+    min-height: 44px;
+    max-width: 100%;
+    scroll-margin-block: 72px;
+  }
+
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"] {
+    min-width: 0;
+  }
+
+  [data-slot="dialog-content"] {
+    max-height: calc(100dvh - 2rem);
+    overscroll-behavior-y: contain;
+  }
+
+  [data-slot="dialog-close"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  [data-slot="dialog-title"] {
+    padding-right: 36px;
+    line-height: 1.35;
+  }
+
+  .mml-mobile-actions > button {
+    min-height: 44px;
+    text-align: left;
+  }
+}

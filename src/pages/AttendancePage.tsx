@@ -1,3 +1,4 @@
+import { exportCSV } from '../utils/exportCSV';
 import { useState } from "react";
 import {
   Clock3,
@@ -125,17 +126,7 @@ function exportJourneys(rows: Journey[]) {
       ];
     }),
   ];
-  const url = URL.createObjectURL(
-    new Blob(
-      ["\uFEFF" + lines.map((row) => row.map(cell).join(";")).join("\r\n")],
-      { type: "text/csv;charset=utf-8" },
-    ),
-  );
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `jornadas-${madridDate()}.csv`;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  exportCSV(`jornadas-${madridDate()}.csv`, "\uFEFF" + lines.map((row) => row.map(cell).join(";")).join("\r\n"));
 }
 
 export function AttendancePage({ manage = false }: { manage?: boolean }) {

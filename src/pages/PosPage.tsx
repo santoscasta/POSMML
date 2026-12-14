@@ -2,8 +2,7 @@ import { useState, useCallback, useMemo } from 'react';
 import { useProducts } from '../hooks/useProducts';
 import { useCart } from '../context/CartContext';
 import { useBarcodeScanner } from '../hooks/useBarcodeScanner';
-import { shopifyGraphQL } from '../utils/graphqlClient';
-import { PRODUCT_BY_BARCODE_QUERY } from '../graphql/products';
+import { findBarcodeMatches, type ScanProduct } from '../utils/scan';
 import { ProductSearch } from '../components/products/ProductSearch';
 import { ProductGrid } from '../components/products/ProductGrid';
 import { CategoryBrowser } from '../components/products/CategoryBrowser';
@@ -14,9 +13,14 @@ import { CartPanel } from '../components/cart/CartPanel';
 import type { Product, ProductVariant } from '../types/product';
 import { es } from '../i18n/es';
 import { cn } from '@/lib/utils';
-import { ShoppingCart, LayoutGrid } from 'lucide-react';
+import { Camera, ShoppingCart, LayoutGrid } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 import { readCatalogSettings } from '../utils/catalogSettings';
+
+type NativeScanWindow = Window & {
+  webkit?: { messageHandlers?: { posScan?: { postMessage: (body: null) => Promise<string | null> } } };
+};
 
 export function PosPage() {
   const [{ showOutOfStock, catalogView }] = useState(readCatalogSettings);
@@ -53,6 +57,9 @@ export function PosPage() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [variantModalOpen, setVariantModalOpen] = useState(false);
   const [mobileTab, setMobileTab] = useState<'products' | 'cart'>('products');
+  const [cameraPending, setCameraPending] = useState(false);
+  const [scanFeedback, setScanFeedback] = useState<{ message: string; error: boolean } | null>(null);
+  const nativeScanner = (window as NativeScanWindow).webkit?.messageHandlers?.posScan;
 
   const handleProductSelect = useCallback(
     (product: Product) => {
@@ -77,7 +84,7 @@ export function PosPage() {
   );
 
   const handleVariantSelect = useCallback(
-    (product: Product, variant: ProductVariant) => {
+    (product: ScanProduct, variant: ProductVariant) => {
       addItem({
         variantId: variant.id,
         productId: product.id,
@@ -93,44 +100,44 @@ export function PosPage() {
 
   const handleBarcodeScan = useCallback(
     async (barcode: string) => {
+      if (!barcode.trim()) return;
+      const codeLabel = barcode.length > 48 ? `${barcode.slice(0, 48)}…` : barcode;
       try {
-        for (const product of products) {
-          const variant = product.variants.find(
-            (v) => v.barcode === barcode || v.sku === barcode,
-          );
-          if (variant) {
-            addItem({
-              variantId: variant.id,
-              productId: product.id,
-              title: product.title,
-              variantTitle: variant.title,
-              price: parseFloat(variant.price),
-              quantity: 1,
-              imageUrl: variant.image?.url || product.featuredImage?.url || null,
-            });
-            return;
-          }
+        const matches = await findBarcodeMatches(barcode, products);
+        if (matches.length !== 1) {
+          setScanFeedback({
+            message: matches.length ? `El código ${codeLabel} coincide con varias variantes.` : `No se ha encontrado el código ${codeLabel}.`,
+            error: true,
+          });
+          return;
         }
-        const data = await shopifyGraphQL<{ products: { edges: { node: Product & { variants: { edges: { node: ProductVariant }[] } } }[] } }>(
-          PRODUCT_BY_BARCODE_QUERY,
-          { barcode: `status:active AND (barcode:${JSON.stringify(barcode)} OR sku:${JSON.stringify(barcode)})` },
-        );
-        if (data.products.edges.length > 0) {
-          const node = data.products.edges[0].node;
-          const product: Product = {
-            ...node,
-            variants: node.variants.edges.map((e: { node: ProductVariant }) => e.node),
-          };
-          handleProductSelect(product);
-        }
+        const { product, variant } = matches[0];
+        handleVariantSelect(product, variant);
+        const label = variant.title === 'Default Title' ? product.title : `${product.title} · ${variant.title}`;
+        setScanFeedback({ message: `${label} añadido al carrito.`, error: false });
       } catch {
-        // Silently fail for barcode scan
+        setScanFeedback({ message: `No se ha podido buscar el código ${codeLabel}. Inténtalo de nuevo.`, error: true });
       }
     },
-    [products, addItem, handleProductSelect],
+    [products, handleVariantSelect],
   );
 
   useBarcodeScanner(handleBarcodeScan);
+
+  const handleCameraScan = async () => {
+    if (!nativeScanner || cameraPending) return;
+    setCameraPending(true);
+    setScanFeedback(null);
+    try {
+      const barcode = await nativeScanner.postMessage(null);
+      if (barcode) await handleBarcodeScan(barcode);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : typeof error === 'string' ? error : '';
+      setScanFeedback({ message: message || 'No se ha podido abrir el escáner de cámara.', error: true });
+    } finally {
+      setCameraPending(false);
+    }
+  };
 
   const productsContent = (
     <div className="space-y-3 p-3 sm:p-4">
@@ -166,10 +173,21 @@ export function PosPage() {
         <img
           src="/logo-myminileo.jpg"
           alt="My Mini Leo"
-          className="h-8 w-auto"
+          className={cn('w-auto', nativeScanner ? 'h-5 sm:h-8' : 'h-8')}
         />
-        <h1 className="text-lg font-semibold text-foreground">{es.pos.title}</h1>
+        <h1 className="flex-1 text-lg font-semibold leading-tight text-foreground">{es.pos.title}</h1>
+        {nativeScanner && (
+          <Button type="button" variant="outline" className="min-h-11 min-w-11" aria-label="Escanear código" disabled={cameraPending} onClick={handleCameraScan}>
+            <Camera aria-hidden="true" />
+            <span className="hidden min-[375px]:inline">{cameraPending ? 'Escaneando…' : 'Escanear código'}</span>
+          </Button>
+        )}
       </div>
+      {scanFeedback && (
+        <p role={scanFeedback.error ? 'alert' : 'status'} className={cn('shrink-0 wrap-break-word border-b px-4 py-2 text-sm', scanFeedback.error && 'text-destructive')}>
+          {scanFeedback.message}
+        </p>
+      )}
 
       {/* Mobile tab bar */}
       <div className="flex shrink-0 border-b lg:hidden">

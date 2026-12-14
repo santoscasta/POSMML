@@ -1,0 +1,493 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1B93C035BF678D0CC77C67C4 /* POSViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 014AC474151EAF492CE93765 /* POSViewController.swift */; };
+		1C8F2ADE7409ADC545BB8683 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EE2721F351EF9DE1A64AEC75 /* Foundation.framework */; };
+		6C7970F36269CE22827875E1 /* POSMMLTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C06EC9CEF6650B5194D29862 /* POSMMLTests.swift */; };
+		78A6A06D4A704693499F2C7F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E4CA706AA09DAA5B5295914A /* Assets.xcassets */; };
+		824D7DFB56D37C66703EA55B /* TicketPrinter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 085998D2637EF225DB68E83E /* TicketPrinter.swift */; };
+		8F9243E0137E9EBDA5F33E90 /* LocalWeb.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE32F27170CEC24515004D19 /* LocalWeb.swift */; };
+		977C0C47C761B01E541F75BD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 17596D5E52A5D2828AE8BB77 /* PrivacyInfo.xcprivacy */; };
+		A54D1DB0CF7C2B22291883CC /* POSAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47FCB738909C1839C491680D /* POSAPI.swift */; };
+		B86E4D6B8B76A9A6E1945163 /* BarcodeScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EF47036E684D8F9612907C2 /* BarcodeScanner.swift */; };
+		BC4135AA3F7225DEA7B41B20 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = BBA7E665FF87E11736332DBB /* Web */; };
+		BE32221AA53ACA0806C41FA0 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA5A8C9D4E8C62E75CF118D /* AppDelegate.swift */; };
+		C80038D73DCF79C055AE0FDD /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EE2721F351EF9DE1A64AEC75 /* Foundation.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7AD6AF95C4020667F945B089 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A194C5FE53B7D42D009F794B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2B56DD268365F70F8FA26FA0;
+			remoteInfo = POSMML;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		014AC474151EAF492CE93765 /* POSViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = POSViewController.swift; sourceTree = "<group>"; };
+		085998D2637EF225DB68E83E /* TicketPrinter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TicketPrinter.swift; sourceTree = "<group>"; };
+		17596D5E52A5D2828AE8BB77 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		386434D32F95B69E4D53CFAC /* POSMMLTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = POSMMLTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		47FCB738909C1839C491680D /* POSAPI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = POSAPI.swift; sourceTree = "<group>"; };
+		8EF47036E684D8F9612907C2 /* BarcodeScanner.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BarcodeScanner.swift; sourceTree = "<group>"; };
+		9AAAF4FC237474C3495C8806 /* POSMML.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = POSMML.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BBA7E665FF87E11736332DBB /* Web */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = Web; sourceTree = "<group>"; };
+		BE32F27170CEC24515004D19 /* LocalWeb.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LocalWeb.swift; sourceTree = "<group>"; };
+		C06EC9CEF6650B5194D29862 /* POSMMLTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = POSMMLTests.swift; sourceTree = "<group>"; };
+		DEA5A8C9D4E8C62E75CF118D /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		E4CA706AA09DAA5B5295914A /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		EE2721F351EF9DE1A64AEC75 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		04C801E27D3932ECD398F661 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1C8F2ADE7409ADC545BB8683 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BEC079ADF67331D0B49F228D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C80038D73DCF79C055AE0FDD /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		12736602749DF8CD6B27723B /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				C06EC9CEF6650B5194D29862 /* POSMMLTests.swift */,
+			);
+			name = Tests;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		2C028D4379F496B3BC07FABF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9AAAF4FC237474C3495C8806 /* POSMML.app */,
+				386434D32F95B69E4D53CFAC /* POSMMLTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		50FE447EAFA292110C775137 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				FB04D0A1FC7EB2D70DBC392C /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		9B99E73B6D17A651890F01D1 /* POSMML */ = {
+			isa = PBXGroup;
+			children = (
+				DEA5A8C9D4E8C62E75CF118D /* AppDelegate.swift */,
+				8EF47036E684D8F9612907C2 /* BarcodeScanner.swift */,
+				BE32F27170CEC24515004D19 /* LocalWeb.swift */,
+				47FCB738909C1839C491680D /* POSAPI.swift */,
+				014AC474151EAF492CE93765 /* POSViewController.swift */,
+				085998D2637EF225DB68E83E /* TicketPrinter.swift */,
+				E4CA706AA09DAA5B5295914A /* Assets.xcassets */,
+				17596D5E52A5D2828AE8BB77 /* PrivacyInfo.xcprivacy */,
+			);
+			name = POSMML;
+			path = POSMML;
+			sourceTree = "<group>";
+		};
+		DDBF8951DAF3CAD00DDA1C93 = {
+			isa = PBXGroup;
+			children = (
+				2C028D4379F496B3BC07FABF /* Products */,
+				50FE447EAFA292110C775137 /* Frameworks */,
+				9B99E73B6D17A651890F01D1 /* POSMML */,
+				BBA7E665FF87E11736332DBB /* Web */,
+				12736602749DF8CD6B27723B /* Tests */,
+			);
+			sourceTree = "<group>";
+		};
+		FB04D0A1FC7EB2D70DBC392C /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				EE2721F351EF9DE1A64AEC75 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2B56DD268365F70F8FA26FA0 /* POSMML */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 12FBC3A10B7BD18B1F83ADC2 /* Build configuration list for PBXNativeTarget "POSMML" */;
+			buildPhases = (
+				5BCE5FF2464F4FEC0BC88F93 /* Sources */,
+				BEC079ADF67331D0B49F228D /* Frameworks */,
+				5D72A8BA1B912BC799CA8F21 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = POSMML;
+			productName = POSMML;
+			productReference = 9AAAF4FC237474C3495C8806 /* POSMML.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6D537D66349893D18F5B1647 /* POSMMLTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 086B1B6D4D8400CD633B7BFF /* Build configuration list for PBXNativeTarget "POSMMLTests" */;
+			buildPhases = (
+				E2F9F5F9BFBA1CFA7C5DA10D /* Sources */,
+				04C801E27D3932ECD398F661 /* Frameworks */,
+				9731C42937DDED2755BF3F67 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				04F8105D83AD644F2811A548 /* PBXTargetDependency */,
+			);
+			name = POSMMLTests;
+			productName = POSMMLTests;
+			productReference = 386434D32F95B69E4D53CFAC /* POSMMLTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A194C5FE53B7D42D009F794B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 47D7D183788484FA19EBD8B6 /* Build configuration list for PBXProject "POSMML" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				es,
+				Base,
+			);
+			mainGroup = DDBF8951DAF3CAD00DDA1C93;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2C028D4379F496B3BC07FABF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2B56DD268365F70F8FA26FA0 /* POSMML */,
+				6D537D66349893D18F5B1647 /* POSMMLTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5D72A8BA1B912BC799CA8F21 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				78A6A06D4A704693499F2C7F /* Assets.xcassets in Resources */,
+				977C0C47C761B01E541F75BD /* PrivacyInfo.xcprivacy in Resources */,
+				BC4135AA3F7225DEA7B41B20 /* Web in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9731C42937DDED2755BF3F67 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5BCE5FF2464F4FEC0BC88F93 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BE32221AA53ACA0806C41FA0 /* AppDelegate.swift in Sources */,
+				B86E4D6B8B76A9A6E1945163 /* BarcodeScanner.swift in Sources */,
+				8F9243E0137E9EBDA5F33E90 /* LocalWeb.swift in Sources */,
+				A54D1DB0CF7C2B22291883CC /* POSAPI.swift in Sources */,
+				1B93C035BF678D0CC77C67C4 /* POSViewController.swift in Sources */,
+				824D7DFB56D37C66703EA55B /* TicketPrinter.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E2F9F5F9BFBA1CFA7C5DA10D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6C7970F36269CE22827875E1 /* POSMMLTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		04F8105D83AD644F2811A548 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = POSMML;
+			target = 2B56DD268365F70F8FA26FA0 /* POSMML */;
+			targetProxy = 7AD6AF95C4020667F945B089 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		04EF4631B72474A2D057B14D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "POS MML Dev";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Escanea el código de barras de una prenda para añadir su talla al carrito.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Elige una imagen para el catálogo de productos.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.myminileo.pos.dev;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		0CEFF34B7D80B19995D495D4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "POS MML";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Escanea el código de barras de una prenda para añadir su talla al carrito.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Elige una imagen para el catálogo de productos.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.myminileo.pos;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		50F2DA2F8BD8E1D2FC955C8E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.myminileo.pos.tests;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/POSMML.app/POSMML";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		5B904D43436DB8E8EC6B0BF6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6EEE790546612BBCE6DA94A4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.myminileo.pos.dev.tests;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/POSMML.app/POSMML";
+			};
+			name = Debug;
+		};
+		A3890C93F4902D761C1F4EB2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		086B1B6D4D8400CD633B7BFF /* Build configuration list for PBXNativeTarget "POSMMLTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				50F2DA2F8BD8E1D2FC955C8E /* Release */,
+				6EEE790546612BBCE6DA94A4 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		12FBC3A10B7BD18B1F83ADC2 /* Build configuration list for PBXNativeTarget "POSMML" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0CEFF34B7D80B19995D495D4 /* Release */,
+				04EF4631B72474A2D057B14D /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		47D7D183788484FA19EBD8B6 /* Build configuration list for PBXProject "POSMML" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A3890C93F4902D761C1F4EB2 /* Debug */,
+				5B904D43436DB8E8EC6B0BF6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A194C5FE53B7D42D009F794B /* Project object */;
+}

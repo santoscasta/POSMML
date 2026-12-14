@@ -38,28 +38,15 @@ export const PRODUCTS_QUERY = `
 `;
 
 export const PRODUCT_BY_BARCODE_QUERY = `
-  query ProductByBarcode($barcode: String!) {
-    products(first: 1, query: $barcode) {
+  query ProductByBarcode($barcode: String!, $after: String) {
+    productVariants(first: 50, after: $after, query: $barcode) {
       edges {
         node {
-          id
-          title
-          categoryMembership: metafield(namespace: "custom", key: "categorias") { value }
-          productType
-          featuredImage { url altText }
-          status
-          totalInventory
-          variants(first: 20) {
-            edges {
-              node {
-                id title price sku barcode inventoryQuantity
-                selectedOptions { name value }
-                image { url altText }
-              }
-            }
-          }
+          ${PRODUCT_VARIANT_FIELDS}
+          product { id title featuredImage { url altText } status }
         }
       }
+      pageInfo { hasNextPage endCursor }
     }
   }
 `;

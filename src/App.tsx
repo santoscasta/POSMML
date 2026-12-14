@@ -11,8 +11,9 @@ import { es } from './i18n/es';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
-import { Home, ShoppingCart, ClipboardList, Wallet, Ticket, CircleDot, Settings, Clock3, Package } from 'lucide-react';
+import { Home, ShoppingCart, ClipboardList, Wallet, Ticket, CircleDot, Settings, Clock3, Package, MoreHorizontal } from 'lucide-react';
 import { AuthGate } from './components/AuthGate';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger, SheetClose } from './components/ui/sheet';
 import { PendingOperations } from './components/PendingOperations';
 import { useAuth } from './context/AuthContext';
 import { useState, useEffect } from 'react';
@@ -99,42 +100,80 @@ function Sidebar() {
   );
 }
 
-function BottomNav() {
+function BottomNav({ onLogout, loggingOut }: { onLogout: () => void; loggingOut: boolean }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { isOpen } = useSession();
   const { user } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
   const visibleItems = navItems.filter(item => user.role === 'admin' || !['/dashboard', '/ajustes', '/productos'].includes(item.path));
+  const primaryItems = ['/', '/orders', '/caja'].map(path => navItems.find(item => item.path === path)!);
+  const moreItems = visibleItems.filter(item => !primaryItems.includes(item));
+  const isActive = (path: string) => path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
+  const moreActive = moreItems.some(item => isActive(item.path)) || location.pathname === '/mi-cuenta';
+
+  function goTo(path: string) {
+    setMenuOpen(false);
+    navigate(path);
+  }
 
   return (
-    <nav aria-label="Menú principal" className="fixed bottom-0 left-0 right-0 z-50 flex overflow-x-auto border-t bg-white xl:hidden">
-      {visibleItems.map((item) => {
-        const active = item.path === '/'
-          ? location.pathname === '/'
-          : location.pathname.startsWith(item.path);
+    <nav aria-label="Menú principal" className="mml-bottom-nav grid shrink-0 grid-cols-4 border-t bg-white xl:hidden">
+      {primaryItems.map((item) => {
+        const active = isActive(item.path);
         const Icon = item.icon;
         return (
           <button
+            type="button"
             key={item.path}
-            onClick={() => navigate(item.path)}
+            aria-current={active ? 'page' : undefined}
+            onClick={() => goTo(item.path)}
             className={cn(
-              'flex min-w-14 flex-1 shrink-0 flex-col items-center gap-0.5 py-2 text-[10px] font-medium transition-colors',
-              active ? 'text-primary' : 'text-muted-foreground'
+              'flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
+              active ? 'bg-accent/15 text-primary' : 'text-muted-foreground'
             )}
           >
             <div className="relative">
-              <Icon className="size-5" />
+              <Icon className="size-5" aria-hidden="true" />
               {item.path === '/caja' && (
-                <span className={cn(
+                <span aria-label={isOpen ? 'Caja abierta' : 'Caja cerrada'} className={cn(
                   'absolute -right-1 -top-1 size-2 rounded-full',
                   isOpen ? 'bg-success' : 'bg-destructive'
                 )} />
               )}
             </div>
-            {item.label}
+            <span className="max-w-full truncate">{item.label}</span>
           </button>
         );
       })}
+      <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+        <SheetTrigger className={cn('flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-xs font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring', moreActive ? 'bg-accent/15 text-primary' : 'text-muted-foreground')}>
+          <MoreHorizontal className="size-5" aria-hidden="true" />
+          Más
+        </SheetTrigger>
+        <SheetContent side="bottom" showCloseButton={false} className="max-h-[85dvh] gap-0 overflow-y-auto rounded-t-2xl">
+          <SheetHeader className="flex-row items-start justify-between gap-3">
+            <div>
+              <SheetTitle>Menú de My mini Leo</SheetTitle>
+              <SheetDescription>Accede a todas tus secciones.</SheetDescription>
+            </div>
+            <SheetClose className="min-h-11 rounded-lg px-3 font-medium hover:bg-muted">Cerrar</SheetClose>
+          </SheetHeader>
+          <div className="grid grid-cols-2 gap-2 px-4 pb-4">
+            {moreItems.map(item => {
+              const Icon = item.icon;
+              return <button type="button" key={item.path} aria-current={isActive(item.path) ? 'page' : undefined} onClick={() => goTo(item.path)} className={cn('flex min-h-14 min-w-0 items-center gap-3 rounded-lg border px-3 py-3 text-left text-sm', isActive(item.path) ? 'border-accent bg-accent/15 font-semibold' : 'hover:bg-muted')}>
+                <Icon className="size-5 shrink-0" aria-hidden="true" /><span className="break-words">{item.label}</span>
+              </button>;
+            })}
+          </div>
+          <div className="mml-mobile-actions flex flex-col gap-1 border-t p-4 sm:hidden">
+            {isOpen && <Button variant="outline" className="min-h-11 justify-start" onClick={() => goTo('/caja?cerrar=1')}><Wallet className="size-4" />Cerrar caja</Button>}
+            {user.role === 'admin' && <PendingOperations />}
+            <Button variant="ghost" className="min-h-11 justify-start" disabled={loggingOut} onClick={() => { setMenuOpen(false); onLogout(); }}>{loggingOut ? 'Saliendo…' : 'Salir de la sesión'}</Button>
+          </div>
+        </SheetContent>
+      </Sheet>
     </nav>
   );
 }
@@ -149,24 +188,35 @@ function AppContent() {
   const [logoutError, setLogoutError] = useState('');
   const [loggingOut, setLoggingOut] = useState(false);
   const admin = user.role === 'admin';
+  const handleLogout = () => {
+    setLoggingOut(true);
+    setLogoutError('');
+    void logout().catch(error => {
+      setLoggingOut(false);
+      setLogoutError(error instanceof Error ? error.message : 'No se pudo cerrar la sesión. Reintenta.');
+    });
+  };
   const employeeStatus = overview?.employees.find(e => e.id === overview.employee.id)?.status;
   return (
-    <div className="flex h-dvh w-full flex-col">
-      <header className="flex min-h-11 shrink-0 flex-wrap items-center justify-end gap-2 border-b bg-white px-3 py-1">
-        <Button size="sm" variant="ghost" className="mr-auto max-w-full" onClick={() => navigate('/horario')}>
-          <Clock3 className="size-4" /><span className="max-w-44 truncate">{user.name}</span><span className="text-xs text-muted-foreground">· {admin ? 'Admin' : 'Colaborador'}</span>{employeeStatus && <span className="hidden text-xs text-muted-foreground sm:inline">· {attendanceLabels[employeeStatus]}</span>}
+    <div className="flex h-dvh w-full flex-col overflow-hidden">
+      <header className="mml-app-header flex min-h-12 shrink-0 flex-wrap items-center justify-end gap-1 border-b bg-white px-2 py-1 sm:gap-2 sm:px-3">
+        <Button size="sm" variant="ghost" className="mr-auto min-h-11 min-w-0 flex-1 justify-start px-2 sm:flex-none" onClick={() => navigate('/horario')}>
+          <Clock3 className="size-4" /><span className="max-w-28 truncate sm:max-w-44">{user.name}</span><span className="hidden text-xs text-muted-foreground min-[375px]:inline">· {admin ? 'Admin' : 'Colaborador'}</span>{employeeStatus && <span className="hidden text-xs text-muted-foreground sm:inline">· {attendanceLabels[employeeStatus]}</span>}
         </Button>
-        <Button size="sm" variant="ghost" onClick={() => navigate('/mi-cuenta')}>Mi cuenta</Button>
+        <Button size="sm" variant="ghost" className="min-h-11 px-2" onClick={() => navigate('/mi-cuenta')}>Mi cuenta</Button>
+        <div className="hidden items-center gap-2 sm:flex">
         {isOpen && <Button size="sm" variant="outline" onClick={() => navigate('/caja?cerrar=1')}>
           <Wallet className="size-4" />Cerrar caja
         </Button>}
         {admin && <PendingOperations />}
-        <button disabled={loggingOut} className="px-2 text-xs text-muted-foreground hover:text-foreground" onClick={() => { setLoggingOut(true); setLogoutError(''); void logout().catch(error => { setLoggingOut(false); setLogoutError(error instanceof Error ? error.message : 'No se pudo cerrar la sesión. Reintenta.'); }); }}>{loggingOut ? 'Saliendo…' : 'Salir'}</button>
+        <button disabled={loggingOut} className="min-h-11 px-2 text-xs text-muted-foreground hover:text-foreground" onClick={handleLogout}>{loggingOut ? 'Saliendo…' : 'Salir'}</button>
+        </div>
       </header>
+      {error && <div role="alert" className="max-h-28 shrink-0 overflow-y-auto bg-destructive px-3 py-2 text-sm text-white">{error} <button onClick={() => void refresh()} className="min-h-11 px-2 underline">Reintentar</button></div>}
       {logoutError && <p role="alert" className="bg-red-50 p-2 text-sm text-red-800">{logoutError}</p>}
       <div className="flex min-h-0 flex-1">
       <Sidebar />
-      <main className={cn("min-h-0 min-w-0 flex-1 bg-background pb-16 xl:pb-0", location.pathname === "/" ? "overflow-hidden" : "overflow-y-auto")}>
+      <main className={cn("min-h-0 min-w-0 flex-1 bg-background", location.pathname === "/" ? "overflow-hidden" : "overflow-y-auto")}>
         <Routes>
           <Route path="/dashboard" element={admin ? <DashboardPage onNavigate={(path) => navigate(path)} /> : <Navigate to="/horario" replace />} />
           <Route path="/" element={<PosPage />} />
@@ -181,9 +231,8 @@ function AppContent() {
           <Route path="*" element={<Navigate to={admin ? '/dashboard' : '/horario'} replace />} />
         </Routes>
       </main>
-      <BottomNav />
       </div>
-      {error && <div role="alert" className="fixed inset-x-0 top-8 z-50 bg-destructive p-3 text-white">{error} <button onClick={() => void refresh()} className="underline">Reintentar</button></div>}
+      <BottomNav onLogout={handleLogout} loggingOut={loggingOut} />
     </div>
   );
 }

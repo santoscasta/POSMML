@@ -1,3 +1,4 @@
+import { posFetch } from './posFetch';
 import { authHeaders } from './auth';
 import { sanitizeClientEvent, errorDetails, screenName, apiRoute, uuid } from '../../shared/diagnostics.js';
 import type { ClientEvent } from '../../shared/diagnostics.js';
@@ -58,7 +59,7 @@ export async function flushDiagnostics(keepalive = false) {
   const batch = queue.splice(0,20);
   try {
     // Use native fetch, never tracedFetch: logging failures cannot recurse.
-    const response = await fetch(`${import.meta.env?.VITE_API_URL || '/api'}/diagnostics/events`, {
+    const response = await posFetch(`${import.meta.env?.VITE_API_URL || '/api'}/diagnostics/events`, {
       method: 'POST', headers: { ...headers, 'Content-Type': 'application/json', 'X-POS-Client-ID': diagnosticClientId() },
       body: JSON.stringify({ events: batch }), keepalive,
       signal: AbortSignal.timeout(5000),
@@ -91,12 +92,12 @@ export async function tracedFetch(url: string, options: RequestInit = {}, operat
     headers = new Headers(options.headers);
     headers.set('X-Request-ID', requestId);
     headers.set('X-POS-Client-ID', diagnosticClientId());
-  } catch { return fetch(url, options); }
+  } catch { return posFetch(url, options); }
   const started = performance.now();
   const fields = { requestId, method: options.method || 'GET', route: apiRoute(new URL(url, window.location.href).pathname), operation };
   const waiting = setTimeout(() => recordDiagnostic('api.waiting', { ...fields, durationMs: performance.now() - started }), 10000);
   try {
-    const response = await fetch(url, { ...options, headers });
+    const response = await posFetch(url, { ...options, headers });
     const durationMs = performance.now() - started;
     const result = { ...fields, requestId: uuid(response.headers.get('X-Request-ID')) || requestId, durationMs, status: response.status };
     if (!response.ok) recordDiagnostic('api.failed', result);

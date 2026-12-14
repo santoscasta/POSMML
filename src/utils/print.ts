@@ -76,6 +76,16 @@ async function initializePrintWindow(channelName: string) {
 }
 
 export function printDocument(html: string): Promise<boolean> {
+  const nativePrinter = (window as Window & {
+    webkit?: { messageHandlers?: { posPrint?: { postMessage(html: string): Promise<boolean> } } };
+  }).webkit?.messageHandlers?.posPrint;
+  if (nativePrinter) {
+    return (async () => {
+      try { return await nativePrinter.postMessage(html) === true; }
+      catch { return false; }
+    })();
+  }
+
   const printId = crypto.randomUUID();
   const channelName = `pos-print-${printId}`;
   const started = performance.now();

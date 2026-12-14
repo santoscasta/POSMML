@@ -1,3 +1,4 @@
+import { exportCSV } from '../utils/exportCSV';
 import { useEffect, useState } from "react";
 import { ShieldCheck, Users, RefreshCw, Download } from "lucide-react";
 import { apiGet, apiPost } from "../utils/apiClient";
@@ -62,17 +63,7 @@ function exportSessions(sessions: UserSession[]) {
       s.reason ? reasonLabel[s.reason] || s.reason : "",
     ]),
   ];
-  const url = URL.createObjectURL(
-    new Blob(
-      ["\uFEFF" + rows.map((row) => row.map(cell).join(";")).join("\r\n")],
-      { type: "text/csv;charset=utf-8" },
-    ),
-  );
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "sesiones-usuarios.csv";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  exportCSV("sesiones-usuarios.csv", "\uFEFF" + rows.map((row) => row.map(cell).join(";")).join("\r\n"));
 }
 
 function UserEditor({

@@ -1,3 +1,4 @@
+import { posFetch } from '../utils/posFetch';
 import {
   createContext,
   useCallback,
@@ -49,7 +50,7 @@ export function AttendanceProvider({ children }: { children: ReactNode }) {
   const request = useCallback(
     async <T,>(path: string, body?: unknown): Promise<T> => {
       const headers = authHeaders();
-      const res = await fetch(`${API_BASE}/attendance${path}`, {
+      const res = await posFetch(`${API_BASE}/attendance${path}`, {
         method: body === undefined ? "GET" : "POST",
         headers: {
           ...headers,

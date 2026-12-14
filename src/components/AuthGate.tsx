@@ -103,7 +103,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
   if (checking)
     return (
-      <main className="flex min-h-screen items-center justify-center text-muted-foreground">
+      <main className="flex min-h-dvh items-center justify-center p-4 text-muted-foreground">
         Recuperando sesión…
       </main>
     );
@@ -118,8 +118,8 @@ export function AuthGate({ children }: { children: ReactNode }) {
           },
         }}
       >
-        {access.user.mustChangePassword ? <main className="flex min-h-dvh items-center justify-center bg-background p-4">
-          <section className="w-full max-w-md space-y-4 rounded-xl border bg-white p-6">
+        {access.user.mustChangePassword ? <main className="mml-auth-screen flex min-h-dvh flex-col bg-background p-4 sm:p-6">
+          <section className="my-auto w-full max-w-md self-center space-y-4 rounded-xl border bg-white p-5 sm:p-6">
             <h1 className="text-xl font-semibold">Elige tu contraseña</h1>
             <PasswordChangeForm forced />
           </section>
@@ -127,11 +127,12 @@ export function AuthGate({ children }: { children: ReactNode }) {
       </AuthContext.Provider>
     );
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background p-6">
+    <main className="mml-auth-screen flex min-h-dvh flex-col bg-background p-4 sm:p-6">
       <form
         onSubmit={login}
-        className="w-full max-w-sm space-y-4 rounded-lg border bg-white p-6"
+        className="my-auto w-full max-w-sm self-center space-y-4 rounded-xl border bg-white p-5 sm:p-6"
       >
+        <img src="/logo-myminileo.jpg" alt="My mini Leo" className="h-12 w-auto max-w-full object-contain" />
         <h1 className="text-xl font-semibold">Acceso a POS MML</h1>
         <p className="text-sm text-muted-foreground">
           Accede con tu cuenta. El menú y los permisos se adaptan a tu perfil.
@@ -150,6 +151,11 @@ export function AuthGate({ children }: { children: ReactNode }) {
           <span>Usuario</span>
           <Input
             autoComplete="username"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="next"
+            className="min-h-11"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             required
@@ -160,6 +166,8 @@ export function AuthGate({ children }: { children: ReactNode }) {
           <Input
             type="password"
             autoComplete="current-password"
+            enterKeyHint="go"
+            className="min-h-11"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
@@ -170,7 +178,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
             {error}
           </p>
         )}
-        <Button type="submit" className="w-full" disabled={loading}>
+        <Button type="submit" className="min-h-11 w-full" disabled={loading}>
           {loading ? "Entrando…" : "Entrar"}
         </Button>
       </form>
